@@ -27,6 +27,7 @@ TIPOS_DE_SOLO = {
 }
 
 # ---------- SOLO GROSSO ----------
+# Atenção: pode mudar os nomes, mas mantenha a ORDEM dos itens (pedregulhos, areia)
 BUSCAS_GROSSO = {
     "Observar pedregulhos": "🔍",
     "Observar grãos de areia": "🏖️",
@@ -35,17 +36,18 @@ BUSCAS_GROSSO = {
 COR_AREIA = "#d9b26f"
 
 RESULTADO_PEDREGULHO = (
-    "Se os grãos estão bem distintos a olha nu, a amostra possui pedregulhos!"
+    "Se os grãos estão bem distintos a olho nu, a amostra possui pedregulhos!"
 )
 
 EXPLICACAO_PEDREGULHO = (
-    "Nos sistemas de classificação, o primeiro passo é estimar a provável quantidade de"
-    "grossos (pedregulho e areia) existente no solo. Os grãos de pedregulho são grandes e"
-    "bem distintos. Então, basta olhar a amostra para identificá-los. Já os grãos de areia,"
-    "por mais que visíveis individualmente a olha nu, podem estar envoltos por partículas"
+    "Nos sistemas de classificação, o primeiro passo é estimar a provável quantidade de "
+    "grossos (pedregulho e areia) existente no solo. Os grãos de pedregulho são grandes e "
+    "bem distintos. Então, basta olhar a amostra para identificá-los. Já os grãos de areia, "
+    "por mais que visíveis individualmente a olho nu, podem estar envoltos por partículas "
     "mais finas."
 )
 
+# Ordem: 1º amostra úmida (tato), 2º amostra seca (papel)
 TESTES_AREIA = {
     "Amostra úmida": "💧",
     "Amostra seca": "📄",
@@ -53,18 +55,18 @@ TESTES_AREIA = {
 
 RESULTADOS_AREIA = {
     "Amostra úmida":
-        "Após umedecer, os torrões se desmancham, tornando possível sentir os"
+        "Após umedecer, os torrões se desmancham, tornando possível sentir os "
         "grãos de areia nos dedos!",
     "Amostra seca":
-        "Com a amostra seca, é possível estirmar a proporção de finos e grossos"
-        "esfregando-se sobre uma folha de papel. Desse modo, as partículas finas"
+        "Com a amostra seca, é possível estimar a proporção de finos e grossos "
+        "esfregando-se sobre uma folha de papel. Desse modo, as partículas finas "
         "(siltes e argilas) impregnam-se no papel, se isolando das partículas "
         "arenosas.",
 }
 
 EXPLICACAO_AREIA = {
     "Amostra úmida":
-        "Grãos de areia têm mais de cerca de 0,1 mm e é possível para senti-los nos dedos. "
+        "Grãos de areia têm mais de cerca de 0,1 mm e é possível senti-los nos dedos. "
         "Mas, com o solo seco, eles podem estar envoltos por partículas finas e parecer "
         "torrões de argila. Por isso, a amostra é umedecida: os torrões de argila se "
         "desmancham e os grãos de areia, mesmo os menores, ficam fáceis de sentir.",
@@ -94,6 +96,7 @@ SOLOS = {
     "Silte":  {"cor_umida": "#8a7d66", "cor_seca": "#cdbf9f", "emoji": "⚪"},
 }
 
+# Ordem: 1º resistência a seco, 2º shaking test
 TESTES_FINOS = {
     "Resistência a seco": "💪",
     "Shaking test": "👏",
@@ -110,22 +113,22 @@ RESULTADOS_FINOS = {
         "O impacto das mãos não gerou o surgimento de água na superfície da pasta. "
         "**Esse é o comportamento de uma argila!**",
     ("Silte", "Shaking test"):
-        "As batidas geraram o surgimento de água na superfície. Ao apertar com os dedos,"
+        "As batidas geraram o surgimento de água na superfície. Ao apertar com os dedos, "
         "a água voltou para dentro da pasta. **Esse é o comportamento de um silte!**",
 }
 
 EXPLICACAO_FINOS = {
     "Resistência a seco":
         "As partículas de argila são muito pequenas e têm forma de plaquinhas. "
-        "Quando secam, ficam muito grudadas umas nas outras e, por isso a "
-        "pelota fica dura. As partículas de silte são maiores e quase não se grudam,"
+        "Quando secam, ficam muito grudadas umas nas outras e, por isso, a "
+        "pelota fica dura. As partículas de silte são maiores e quase não se grudam, "
         "então a pelota seca se desmancha em pó!",
     "Shaking test":
         "No silte, a água anda com facilidade entre os grãos. A batida reorganiza os "
         "grãos e empurra a água para fora. Ao apertar, os vazios aumentam e a água "
-        "reflui pro interior da pasta (semelhante à aparente secagem da areia da praia"
-        "ao redor do pé, quando se pisa no trecho saturado próximo ao mar). Na argila,"
-        "a água anda muito devagar entre as partículas, então não dá tempo dela aparecer"
+        "reflui pro interior da pasta (semelhante à aparente secagem da areia da praia "
+        "ao redor do pé, quando se pisa no trecho saturado próximo ao mar). Na argila, "
+        "a água anda muito devagar entre as partículas, então não dá tempo dela aparecer "
         "na superfície!",
 }
 
@@ -289,7 +292,7 @@ def po(cor):
 def impacto(cx, cy):
     linhas = "".join(f'<line x1="{cx}" y1="{cy}" x2="{cx + dx}" y2="{cy + dy}" stroke="#e63946" stroke-width="3"/>'
                      for dx, dy in [(-20, -25), (0, -30), (20, -25)])
-    return linhas + f'<text x="{cx}" y="{cy - 35}" text-anchor="middle" font-size="18" font-weight="bold" fill="#e63946">PÁ!</text>'
+    return linhas + f'<text x="{cx}" y="{cy - 35}" text-anchor="middle" font-size="18" font-weight="bold" fill="#e63946">CLAP</text>'
 
 
 # ============================================================
@@ -328,10 +331,10 @@ def olho(x, y):
 def roteiro_pedregulho():
     espalhado = mesa() + '<path d="M70 168 Q200 128 330 168 Z" fill="#9a7350" stroke="#3b2414" stroke-width="2"/>'
     return [
-        (mesa() + monte_de_solo(), "1. Pegamos a amostra de solo.", N),
-        (espalhado, "2. Espalhamos a amostra sobre a mesa.", N),
-        (espalhado + olho(200, 70), "3. Observamos a amostra a olho nu...", N),
-        (espalhado + pedregulhos() + olho(200, 70), "4. Grãos grandes e bem distintos: pedregulho!", N),
+        (mesa() + monte_de_solo(), "Pegamos a amostra de solo.", N),
+        (espalhado, "Espalhamos a amostra sobre a mesa.", N),
+        (espalhado + olho(200, 70), "Observamos a amostra a olho nu...", N),
+        (espalhado + pedregulhos() + olho(200, 70), "Os grãos são grandes e bem distintos!", N),
     ]
 
 
@@ -341,24 +344,24 @@ def roteiro_tato_umido(fino=False):
     cor = COR_FINO if fino else COR_AREIA
     etapas = [
         (mao(200, 160) + torroes(200, 140, cor),
-         "1. Pegamos um pouco da amostra na mão.", N),
+         "Pegamos um pouco da amostra na mão.", N),
         (mao(200, 160) + torroes(200, 140, cor) + gotas_caindo(200, 140),
-         "2. Umedecemos para os torrões se desmancharem.", N),
+         "Umedecemos para os torrões se desmancharem.", N),
     ]
     base = mao(200, 160) + pasta(200, 140, cor, molhada=True)
     if not fino:
         base += grãos_areia(200, 140, 18, 80, 36, semente=3)
     for _ in range(3):
-        etapas.append((base + dedo(180, 145), "3. Esfregamos o solo entre os dedos...", R))
-        etapas.append((base + dedo(220, 145), "3. Esfregamos o solo entre os dedos...", R))
+        etapas.append((base + dedo(180, 145), "Esfregamos o solo entre os dedos...", R))
+        etapas.append((base + dedo(220, 145), "Esfregamos o solo entre os dedos...", R))
 
     fundo = f'<rect x="0" y="0" width="400" height="260" fill="{cor}"/>'
     if fino:
         zoom = fundo + brilho_molhado(200, 120, 50)
-        etapas.append((base + lupa(200, 120, zoom, "tato"), "4. Liso e macio: nenhum grão foi sentido.", N))
+        etapas.append((base + lupa(200, 120, zoom, "tato"), "Nenhum grão foi sentido.", N))
     else:
         zoom = fundo + grãos_areia(200, 120, 45, 120, 120, semente=5)
-        etapas.append((base + lupa(200, 120, zoom, "tato"), "4. Dá para sentir grãos ásperos: é areia!", N))
+        etapas.append((base + lupa(200, 120, zoom, "tato"), "Dá para sentir grãos de areia!", N))
     return etapas
 
 
@@ -366,7 +369,7 @@ def roteiro_papel_seco(fino=False):
     cor = COR_FINO if fino else COR_AREIA
     intensidade = 0.75 if fino else 0.25
     etapas = [
-        (papel() + torroes(140, 120, cor), "1. Colocamos a amostra SECA sobre uma folha de papel.", N),
+        (papel() + torroes(140, 120, cor), "Colocamos a amostra seca sobre uma folha de papel.", N),
     ]
     # O dedo vai esfregando da esquerda para a direita
     for passo in range(1, 7):
@@ -374,14 +377,14 @@ def roteiro_papel_seco(fino=False):
         if not fino:
             desenho += grãos_areia(120 + passo * 12, 120, 6 * passo, passo * 25, 40, semente=passo)
         desenho += dedo(120 + passo * 25, 125)
-        etapas.append((desenho, "2. Esfregamos o solo no papel...", R * 1.5))
+        etapas.append((desenho, "Esfregamos o solo no papel...", R * 1.5))
 
     final = papel() + mancha(cor, intensidade, 160)
     if fino:
-        etapas.append((final, "3. O pó fino ficou impregnado no papel!", N))
+        etapas.append((final, "O pó fino ficou impregnado no papel!", N))
     else:
         final += grãos_areia(200, 120, 55, 170, 50, semente=9)
-        etapas.append((final, "3. Os grãos de areia ficaram soltos no papel!", N))
+        etapas.append((final, "Os grãos de areia ficaram soltos no papel!", N))
     return etapas
 
 
@@ -391,41 +394,41 @@ def roteiro_resistencia(solo):
     cor_u, cor_s = SOLOS[solo]["cor_umida"], SOLOS[solo]["cor_seca"]
     etapas = [
         (mao(200, 150) + pelota(200, 140, 28, cor_u, molhada=True),
-         "1. Umedecemos o solo e moldamos uma pelota (~2 cm).", N),
+         "Umedecemos o solo e moldamos uma pelota.", N),
         (sol() + mesa() + pelota(200, 142, 28, cor_u, molhada=True),
-         "2. Deixamos a pelota secar ao ar...", N),
+         "Deixamos a pelota secar ao ar...", N),
         (sol() + mesa() + pelota(200, 142, 28, cor_s),
-         "...secando... ☀️", N),
+         "... ☀️", N),
         (mesa() + pelota(200, 142, 28, cor_s) + dedos_apertando(200, 142, 45),
-         "3. Agora tentamos quebrar a pelota com os dedos.", N),
+         "Agora tentamos quebrar a pelota com os dedos.", N),
     ]
     if solo == "Argila":
-        etapas.append((mesa() + pedacos(cor_s), "4. Muito dura! Quebrou em pedaços bem distintos.", N))
+        etapas.append((mesa() + pedacos(cor_s), "Muito dura! Quebrou em pedaços bem distintos.", N))
     else:
-        etapas.append((mesa() + po(cor_s), "4. Pouco resistente! A pelota virou pó.", N))
+        etapas.append((mesa() + po(cor_s), "Pouco resistente! A pelota virou pó.", N))
     return etapas
 
 
 def roteiro_shaking(solo):
     cor = SOLOS[solo]["cor_umida"]
     base = mao(200, 160) + pasta(200, 140, cor, molhada=True)
-    etapas = [(base, "1. Fazemos uma pasta úmida (saturada) na palma da mão.", N)]
+    etapas = [(base, "Fazemos uma pasta úmida na palma da mão.", N)]
 
     # Mãos batendo: a outra mão desce e sobe algumas vezes
     for _ in range(4):
-        etapas.append((base + mao(200, 30, virada=True), "2. Batemos uma mão contra a outra...", R))
-        etapas.append((base + impacto(200, 95), "2. Batemos uma mão contra a outra...", R))
+        etapas.append((base + mao(200, 30, virada=True), "Batemos uma mão contra a outra...", R))
+        etapas.append((base + impacto(200, 95), "Batemos uma mão contra a outra...", R))
 
     if solo == "Silte":
-        etapas.append((base + agua_na_superficie(200, 140), "3. Olha! Apareceu água na superfície!", N))
+        etapas.append((base + agua_na_superficie(200, 140), "Apareceu água na superfície!", N))
         etapas.append((base + agua_na_superficie(200, 140) + dedos_apertando(200, 140, 50),
-                       "4. Apertamos com o polegar e o indicador...", N))
+                       "Apertamos com o polegar e o indicador...", N))
         etapas.append((mao(200, 160) + pasta(200, 140, SOLOS[solo]["cor_seca"], rachada=True)
-                       + dedos_apertando(200, 140, 42), "4. A água voltou para dentro! A pasta parece seca.", N))
+                       + dedos_apertando(200, 140, 42), "A água voltou para dentro! A pasta parece seca.", N))
     else:
-        etapas.append((base, "3. Nenhuma água apareceu na superfície.", N))
-        etapas.append((base + dedos_apertando(200, 140, 50), "4. Apertamos com o polegar e o indicador...", N))
-        etapas.append((base + dedos_apertando(200, 140, 45), "4. A pasta só se deforma. Nada muda.", N))
+        etapas.append((base, "Nenhuma água apareceu na superfície.", N))
+        etapas.append((base + dedos_apertando(200, 140, 50), "Apertamos com o polegar e o indicador...", N))
+        etapas.append((base + dedos_apertando(200, 140, 45), "A pasta só se deforma, nada muda!", N))
     return etapas
 
 
@@ -499,7 +502,7 @@ def simulacao(roteiro, resultado, explicacao):
     if st.session_state.feito:
         st.success(resultado)
         with st.expander("🤔 Por que isso acontece?"):
-            st.write(explicacao)
+            st.markdown(f'<div style="text-align: justify">{explicacao}</div>', unsafe_allow_html=True)
     return st.session_state.feito
 
 
@@ -517,32 +520,38 @@ if "tipo" not in st.session_state:
 topo()
 ss = st.session_state
 
+# Nomes das opções, pegos dos dicionários da seção 1 (na mesma ordem em que aparecem lá).
+# Assim você pode renomear os botões lá em cima sem quebrar nada aqui embaixo.
+PEDREGULHOS, AREIA = BUSCAS_GROSSO
+UMIDA, SECA = TESTES_AREIA
+RESISTENCIA, SHAKING = TESTES_FINOS
+
 if not ss.tipo:
-    pergunta("Qual tipo de solo você gostaria de simular?", TIPOS_DE_SOLO, "tipo")
+    pergunta("Qual tipo de solo você gostaria de observar?", TIPOS_DE_SOLO, "tipo")
 
 # ---------------- SOLO GROSSO ----------------
 if ss.tipo == "Solo grosso":
     if not ss.busca:
-        pergunta("O que você quer procurar?", BUSCAS_GROSSO, "busca")
+        pergunta("O que você procura?", BUSCAS_GROSSO, "busca")
 
-    if ss.busca == "Procurar pedregulhos":
+    if ss.busca == PEDREGULHOS:
         simulacao(roteiro_pedregulho(), RESULTADO_PEDREGULHO, EXPLICACAO_PEDREGULHO)
 
-    if ss.busca == "Procurar grãos de areia":
+    if ss.busca == AREIA:
         if not ss.teste_areia:
             pergunta("Qual ensaio você quer fazer?", TESTES_AREIA, "teste_areia")
-        roteiro = roteiro_tato_umido() if ss.teste_areia == "Tato (amostra úmida)" else roteiro_papel_seco()
+        roteiro = roteiro_tato_umido() if ss.teste_areia == UMIDA else roteiro_papel_seco()
         simulacao(roteiro, RESULTADOS_AREIA[ss.teste_areia], EXPLICACAO_AREIA[ss.teste_areia])
 
 # ---------------- SOLO FINO ----------------
 if ss.tipo == "Solo fino":
     # Etapa A: confirmar que o solo é fino
     if not ss.teste_confirma:
-        pergunta("Primeiro, confirme que o solo é fino. Qual ensaio?", TESTES_AREIA, "teste_confirma")
+        pergunta("Qual amostra você gostaria de testar?", TESTES_AREIA, "teste_confirma")
 
     if not ss.confirmado:
         fino = True
-        roteiro = roteiro_tato_umido(fino) if ss.teste_confirma == "Tato (amostra úmida)" else roteiro_papel_seco(fino)
+        roteiro = roteiro_tato_umido(fino) if ss.teste_confirma == UMIDA else roteiro_papel_seco(fino)
         feito = simulacao(roteiro, RESULTADOS_CONFIRMA_FINO[ss.teste_confirma], EXPLICACAO_AREIA[ss.teste_confirma])
         if feito and st.button("➡️ Continuar: é argila ou silte?", use_container_width=True):
             ss.confirmado = True
@@ -555,5 +564,5 @@ if ss.tipo == "Solo fino":
         pergunta("Qual solo fino você quer testar?", SOLOS, "solo")
     if not ss.teste_fino:
         pergunta("Qual ensaio você quer fazer?", TESTES_FINOS, "teste_fino")
-    roteiro = roteiro_resistencia(ss.solo) if ss.teste_fino == "Resistência a seco" else roteiro_shaking(ss.solo)
+    roteiro = roteiro_resistencia(ss.solo) if ss.teste_fino == RESISTENCIA else roteiro_shaking(ss.solo)
     simulacao(roteiro, RESULTADOS_FINOS[(ss.solo, ss.teste_fino)], EXPLICACAO_FINOS[ss.teste_fino])
