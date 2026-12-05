@@ -17,26 +17,26 @@ st.set_page_config(page_title="Argila ou Silte?", page_icon="🧪", layout="cent
 #  1) CONFIGURAÇÕES — edite aqui cores, tempos e textos
 # ============================================================
 
-TEMPO_POR_ETAPA = 2.2   # segundos que cada etapa fica na tela
+TEMPO_POR_ETAPA = 4.5   # segundos que cada etapa fica na tela (tempo de leitura)
 TEMPO_RAPIDO = 0.3      # etapas rápidas (mãos batendo, dedo esfregando)
 
 # ---------- PRIMEIRA ESCOLHA: tipo de solo ----------
 TIPOS_DE_SOLO = {
-    "Solo grosso": "🪨",
-    "Solo fino": "🟫",
+    "Grãos maiores ou textura esfoliante": "🪨",
+    "Textura de talco": "🟫",
 }
 
 # ---------- SOLO GROSSO ----------
 # Atenção: pode mudar os nomes, mas mantenha a ORDEM dos itens (pedregulhos, areia)
 BUSCAS_GROSSO = {
-    "Observar pedregulhos": "🔍",
-    "Observar grãos de areia": "🏖️",
+    "Pedras ou pedrinhas": "🔍",
+    "Grãos como areia": "🏖️",
 }
 
 COR_AREIA = "#d9b26f"
 
 RESULTADO_PEDREGULHO = (
-    "Se os grãos estão bem distintos a olho nu, a amostra possui pedregulhos!"
+    "Se as pedrinhas estão bem distintos a olho nu, a amostra possui **pedregulhos!**"
 )
 
 EXPLICACAO_PEDREGULHO = (
@@ -66,29 +66,20 @@ RESULTADOS_AREIA = {
 
 EXPLICACAO_AREIA = {
     "Amostra úmida":
-        "Grãos de areia têm mais de cerca de 0,1 mm e é possível senti-los nos dedos. "
-        "Mas, com o solo seco, eles podem estar envoltos por partículas finas e parecer "
-        "torrões de argila. Por isso, a amostra é umedecida: os torrões de argila se "
+        "Grãos de areia têm mais de cerca de 0,1 mm e é possível senti-los com uma textura "
+        "exfoliante nos dedos. "
+        "Mas, com o solo seco, eles podem estar envoltos por partículas finas e, então, parecer "
+        "torrões de argila, que é um solo fino. Por isso, a amostra é umedecida: os torrões de argila se "
         "desmancham e os grãos de areia, mesmo os menores, ficam fáceis de sentir.",
     "Amostra seca":
-        "As partículas finas (silte e argila) são tão pequenas que se impregnam no "
+        "As partículas mais finas (silte e argila) são tão pequenas que se impregnam no "
         "papel. Os grãos de areia são grandes demais, assim, ficam soltos em "
         "cima da folha. Por isso, olhando o papel, dá para estimar quanto do solo é fino e "
         "quanto é grosso.",
 }
 
-# ---------- SOLO FINO: primeiro confirmar que é fino ----------
+# ---------- SOLO FINO ----------
 COR_FINO = "#8b5a3c"
-
-RESULTADOS_CONFIRMA_FINO = {
-    "Amostra úmida":
-        "Depois de umedecer, os torrões se desmancharam e a textura ficou lisa e "
-        "macia: nenhum grão de areia foi sentido. **O solo é fino!** "
-        "Agora, vamos descobrir se é argila ou silte?",
-    "Amostra seca":
-        "Ao esfregar no papel, o pó impregnou a folha e não sobraram grãos soltos. "
-        "**O solo é fino (silte e/ou argila)!** Agora vamos descobrir qual dos dois?",
-}
 
 # ---------- SOLO FINO: argila ou silte ----------
 SOLOS = {
@@ -439,7 +430,7 @@ def roteiro_shaking(solo):
 # ============================================================
 
 # Ordem das escolhas (usada pelo botão Voltar)
-ORDEM = ["tipo", "busca", "teste_areia", "teste_confirma", "confirmado", "solo", "teste_fino"]
+ORDEM = ["tipo", "busca", "teste_areia", "teste_fino", "solo"]
 
 
 def recomecar():
@@ -464,7 +455,7 @@ def topo():
     for chave in ORDEM:
         valor = st.session_state[chave]
         if valor:
-            escolhas.append("✅ é fino" if chave == "confirmado" else valor)
+            escolhas.append(valor)
     if escolhas:
         c1, c2, c3 = st.columns([5, 1.4, 1.8])
         c1.markdown("📍 " + " › ".join(f"**{e}**" for e in escolhas))
@@ -527,14 +518,14 @@ UMIDA, SECA = TESTES_AREIA
 RESISTENCIA, SHAKING = TESTES_FINOS
 
 if not ss.tipo:
-    pergunta("Qual tipo de solo você gostaria de observar?", TIPOS_DE_SOLO, "tipo")
+    pergunta("Qual das opções descreve melhor o seu solo?", TIPOS_DE_SOLO, "tipo")
 
 # ---------------- SOLO GROSSO ----------------
-if ss.tipo == "Solo grosso":
+if ss.tipo == "Grãos maiores ou textura esfoliante":
     if not ss.busca:
-        pergunta("O que você procura?", BUSCAS_GROSSO, "busca")
+        pergunta("No seu solo, você quer observar se contem...", BUSCAS_GROSSO, "busca")
 
-    if ss.busca == PEDREGULHOS:
+    if ss.busca == PEDREGULHOS: 
         simulacao(roteiro_pedregulho(), RESULTADO_PEDREGULHO, EXPLICACAO_PEDREGULHO)
 
     if ss.busca == AREIA:
@@ -544,25 +535,15 @@ if ss.tipo == "Solo grosso":
         simulacao(roteiro, RESULTADOS_AREIA[ss.teste_areia], EXPLICACAO_AREIA[ss.teste_areia])
 
 # ---------------- SOLO FINO ----------------
-if ss.tipo == "Solo fino":
-    # Etapa A: confirmar que o solo é fino
-    if not ss.teste_confirma:
-        pergunta("Qual amostra você gostaria de testar?", TESTES_AREIA, "teste_confirma")
-
-    if not ss.confirmado:
-        fino = True
-        roteiro = roteiro_tato_umido(fino) if ss.teste_confirma == UMIDA else roteiro_papel_seco(fino)
-        feito = simulacao(roteiro, RESULTADOS_CONFIRMA_FINO[ss.teste_confirma], EXPLICACAO_AREIA[ss.teste_confirma])
-        if feito and st.button("➡️ Continuar: é argila ou silte?", use_container_width=True):
-            ss.confirmado = True
-            ss.feito = False
-            st.rerun()
-        st.stop()
-
-    # Etapa B: argila ou silte
-    if not ss.solo:
-        pergunta("Qual solo fino você quer testar?", SOLOS, "solo")
+if ss.tipo == "Textura de talco":
+    # 1) Qual método? (resistência a seco ou shaking test)
     if not ss.teste_fino:
-        pergunta("Qual ensaio você quer fazer?", TESTES_FINOS, "teste_fino")
+        pergunta("Para identificar seu tipo de solo fino, você quer utilizar qual método?", TESTES_FINOS, "teste_fino")
+
+    # 2) Qual solo observar? (argila ou silte)
+    if not ss.solo:
+        pergunta("Qual tipo de solo fino você quer observar?", SOLOS, "solo")
+
+    # 3) Roda a simulação da combinação escolhida (ex.: resistência a seco + argila)
     roteiro = roteiro_resistencia(ss.solo) if ss.teste_fino == RESISTENCIA else roteiro_shaking(ss.solo)
     simulacao(roteiro, RESULTADOS_FINOS[(ss.solo, ss.teste_fino)], EXPLICACAO_FINOS[ss.teste_fino])
